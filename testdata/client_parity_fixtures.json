@@ -1,0 +1,5969 @@
+[
+  {
+    "name": "success_true",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"success\":true}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "result": {
+        "success": true,
+        "message": "Platonus confirmed attendance.",
+        "scanned_at": null,
+        "discipline": null,
+        "reason_code": null,
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "success_false",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"success\":false}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "result": {
+        "success": false,
+        "message": "Platonus did not confirm attendance. Check the code and the official journal.",
+        "scanned_at": null,
+        "discipline": null,
+        "reason_code": "attendance_rejected",
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "success_0",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"success\":0}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "result": {
+        "success": false,
+        "message": "Platonus did not confirm attendance. Check the code and the official journal.",
+        "scanned_at": null,
+        "discipline": null,
+        "reason_code": "attendance_rejected",
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "success_1",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"success\":1}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "result": {
+        "success": true,
+        "message": "Platonus confirmed attendance.",
+        "scanned_at": null,
+        "discipline": null,
+        "reason_code": null,
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "success_-0",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"success\":-0}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "result": {
+        "success": false,
+        "message": "Platonus did not confirm attendance. Check the code and the official journal.",
+        "scanned_at": null,
+        "discipline": null,
+        "reason_code": "attendance_rejected",
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "success_1.0",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"success\":1.0}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": false,
+      "error": {
+        "code": "submission_unknown",
+        "retryable": false,
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "success_1e0",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"success\":1e0}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": false,
+      "error": {
+        "code": "submission_unknown",
+        "retryable": false,
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "success_\" true \"",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"success\":\" true \"}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "result": {
+        "success": true,
+        "message": "Platonus confirmed attendance.",
+        "scanned_at": null,
+        "discipline": null,
+        "reason_code": null,
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "success_\"FALSE\"",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"success\":\"FALSE\"}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "result": {
+        "success": false,
+        "message": "Platonus did not confirm attendance. Check the code and the official journal.",
+        "scanned_at": null,
+        "discipline": null,
+        "reason_code": "attendance_rejected",
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "success_null",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"success\":null}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": false,
+      "error": {
+        "code": "submission_unknown",
+        "retryable": false,
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "success_\"yes\"",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"success\":\"yes\"}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": false,
+      "error": {
+        "code": "submission_unknown",
+        "retryable": false,
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "reason_status_200",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"success\":false,\"error\":{\"message\":\"QR code expired private@example.test\"}}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "result": {
+        "success": false,
+        "message": "Platonus did not confirm attendance. Check the code and the official journal.",
+        "scanned_at": null,
+        "discipline": null,
+        "reason_code": "qr_expired",
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "reason_status_400",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 400,
+        "body": "{\"success\":false,\"error\":{\"message\":\"QR code expired private@example.test\"}}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "result": {
+        "success": false,
+        "message": "Platonus did not confirm attendance.",
+        "scanned_at": null,
+        "discipline": null,
+        "reason_code": "qr_expired",
+        "upstream_status": 400
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "reason_status_403",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 403,
+        "body": "{\"success\":false,\"error\":{\"message\":\"QR code expired private@example.test\"}}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "result": {
+        "success": false,
+        "message": "Platonus did not confirm attendance.",
+        "scanned_at": null,
+        "discipline": null,
+        "reason_code": "qr_expired",
+        "upstream_status": 403
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "reason_status_404",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 404,
+        "body": "{\"success\":false,\"error\":{\"message\":\"QR code expired private@example.test\"}}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "result": {
+        "success": false,
+        "message": "Platonus did not confirm attendance.",
+        "scanned_at": null,
+        "discipline": null,
+        "reason_code": "qr_expired",
+        "upstream_status": 404
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "reason_status_408",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 408,
+        "body": "{\"success\":false,\"error\":{\"message\":\"QR code expired private@example.test\"}}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": false,
+      "error": {
+        "code": "submission_unknown",
+        "retryable": false,
+        "upstream_status": 408
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "reason_status_429",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 429,
+        "body": "{\"success\":false,\"error\":{\"message\":\"QR code expired private@example.test\"}}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "result": {
+        "success": false,
+        "message": "Platonus did not confirm attendance.",
+        "scanned_at": null,
+        "discipline": null,
+        "reason_code": "qr_expired",
+        "upstream_status": 429
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "reason_status_500",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 500,
+        "body": "{\"success\":false,\"error\":{\"message\":\"QR code expired private@example.test\"}}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": false,
+      "error": {
+        "code": "submission_unknown",
+        "retryable": false,
+        "upstream_status": 500
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "reason_status_501",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 501,
+        "body": "{\"success\":false,\"error\":{\"message\":\"QR code expired private@example.test\"}}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": false,
+      "error": {
+        "code": "submission_unknown",
+        "retryable": false,
+        "upstream_status": 501
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "reason_status_503",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 503,
+        "body": "{\"success\":false,\"error\":{\"message\":\"QR code expired private@example.test\"}}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": false,
+      "error": {
+        "code": "submission_unknown",
+        "retryable": false,
+        "upstream_status": 503
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "reason_status_307",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 307,
+        "body": "{\"success\":false,\"error\":{\"message\":\"QR code expired private@example.test\"}}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": false,
+      "error": {
+        "code": "submission_unknown",
+        "retryable": false,
+        "upstream_status": 307
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "ru",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"success\":false,\"errorDescription\":\"Срок действия QR-кода истёк\"}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "result": {
+        "success": false,
+        "message": "Platonus did not confirm attendance. Check the code and the official journal.",
+        "scanned_at": null,
+        "discipline": null,
+        "reason_code": "qr_expired",
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "kz",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"success\":false,\"reason\":\"QR кодтың мерзімі аяқталды\"}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "result": {
+        "success": false,
+        "message": "Platonus did not confirm attendance. Check the code and the official journal.",
+        "scanned_at": null,
+        "discipline": null,
+        "reason_code": "qr_expired",
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "precedence",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"success\":false,\"message\":\"already marked QR expired\",\"error\":{\"code\":\"SESSION_EXPIRED\"}}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "result": {
+        "success": false,
+        "message": "Platonus did not confirm attendance. Check the code and the official journal.",
+        "scanned_at": null,
+        "discipline": null,
+        "reason_code": "session_expired",
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "unicode_ws",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"success\":false,\"code\":\"SESSION EXPIRED\"}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "result": {
+        "success": false,
+        "message": "Platonus did not confirm attendance. Check the code and the official journal.",
+        "scanned_at": null,
+        "discipline": null,
+        "reason_code": "session_expired",
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "unknown",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"success\":false,\"message\":\"private unknown\"}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "result": {
+        "success": false,
+        "message": "Platonus did not confirm attendance. Check the code and the official journal.",
+        "scanned_at": null,
+        "discipline": null,
+        "reason_code": "attendance_rejected",
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "invalid_json",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": false,
+      "error": {
+        "code": "submission_unknown",
+        "retryable": false,
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "array",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "[]",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": false,
+      "error": {
+        "code": "submission_unknown",
+        "retryable": false,
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "nan_extra",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"success\":true,\"extra\":NaN}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "result": {
+        "success": true,
+        "message": "Platonus confirmed attendance.",
+        "scanned_at": null,
+        "discipline": null,
+        "reason_code": null,
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "opaque_.",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\".\",\"l\":1}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"locationRequired\":false}",
+        "headers": {}
+      },
+      {
+        "status": 200,
+        "body": "{\"success\":true}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "result": {
+        "success": true,
+        "message": "Platonus confirmed attendance.",
+        "scanned_at": null,
+        "discipline": null,
+        "reason_code": null,
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/rest/mobile/qr-code/locationRequired/.",
+        "raw_path": "/rest/mobile/qr-code/locationRequired/%2E",
+        "query": {
+          "lang": "1"
+        },
+        "body": "",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": ".",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "opaque_..",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"..\",\"l\":1}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"locationRequired\":false}",
+        "headers": {}
+      },
+      {
+        "status": 200,
+        "body": "{\"success\":true}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "result": {
+        "success": true,
+        "message": "Platonus confirmed attendance.",
+        "scanned_at": null,
+        "discipline": null,
+        "reason_code": null,
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/rest/mobile/qr-code/locationRequired/..",
+        "raw_path": "/rest/mobile/qr-code/locationRequired/%2E%2E",
+        "query": {
+          "lang": "1"
+        },
+        "body": "",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "..",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "opaque_a/B?%+=",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"a/B?%+=\",\"l\":1}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"locationRequired\":false}",
+        "headers": {}
+      },
+      {
+        "status": 200,
+        "body": "{\"success\":true}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "result": {
+        "success": true,
+        "message": "Platonus confirmed attendance.",
+        "scanned_at": null,
+        "discipline": null,
+        "reason_code": null,
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/rest/mobile/qr-code/locationRequired/a/B?%+=",
+        "raw_path": "/rest/mobile/qr-code/locationRequired/a%2FB%3F%25%2B%3D",
+        "query": {
+          "lang": "1"
+        },
+        "body": "",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "a/B?%+=",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "opaque_ қазақ🔑 ",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\" қазақ🔑 \",\"l\":1}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"locationRequired\":false}",
+        "headers": {}
+      },
+      {
+        "status": 200,
+        "body": "{\"success\":true}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "result": {
+        "success": true,
+        "message": "Platonus confirmed attendance.",
+        "scanned_at": null,
+        "discipline": null,
+        "reason_code": null,
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/rest/mobile/qr-code/locationRequired/ қазақ🔑 ",
+        "raw_path": "/rest/mobile/qr-code/locationRequired/%20%D2%9B%D0%B0%D0%B7%D0%B0%D2%9B%F0%9F%94%91%20",
+        "query": {
+          "lang": "1"
+        },
+        "body": "",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": " қазақ🔑 ",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "opaque_<>&  ",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"<>&  \",\"l\":1}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"locationRequired\":false}",
+        "headers": {}
+      },
+      {
+        "status": 200,
+        "body": "{\"success\":true}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "result": {
+        "success": true,
+        "message": "Platonus confirmed attendance.",
+        "scanned_at": null,
+        "discipline": null,
+        "reason_code": null,
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/rest/mobile/qr-code/locationRequired/<>&  ",
+        "raw_path": "/rest/mobile/qr-code/locationRequired/%3C%3E%26%E2%80%A8%E2%80%A9",
+        "query": {
+          "lang": "1"
+        },
+        "body": "",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "<>&  ",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "location_true",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":1}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"locationRequired\":true}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": false,
+      "error": {
+        "code": "needs_location",
+        "retryable": false
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/rest/mobile/qr-code/locationRequired/fixture-code",
+        "raw_path": "/rest/mobile/qr-code/locationRequired/fixture-code",
+        "query": {
+          "lang": "1"
+        },
+        "body": "",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "location_false",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":1}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"locationRequired\":false}",
+        "headers": {}
+      },
+      {
+        "status": 200,
+        "body": "{\"success\":true}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "result": {
+        "success": true,
+        "message": "Platonus confirmed attendance.",
+        "scanned_at": null,
+        "discipline": null,
+        "reason_code": null,
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/rest/mobile/qr-code/locationRequired/fixture-code",
+        "raw_path": "/rest/mobile/qr-code/locationRequired/fixture-code",
+        "query": {
+          "lang": "1"
+        },
+        "body": "",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "location_0.0",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":1}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"locationRequired\":0.0}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": false,
+      "error": {
+        "code": "needs_location",
+        "retryable": false
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/rest/mobile/qr-code/locationRequired/fixture-code",
+        "raw_path": "/rest/mobile/qr-code/locationRequired/fixture-code",
+        "query": {
+          "lang": "1"
+        },
+        "body": "",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "location_null",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":1}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"locationRequired\":null}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": false,
+      "error": {
+        "code": "needs_location",
+        "retryable": false
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/rest/mobile/qr-code/locationRequired/fixture-code",
+        "raw_path": "/rest/mobile/qr-code/locationRequired/fixture-code",
+        "query": {
+          "lang": "1"
+        },
+        "body": "",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "location_\"0\"",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":1}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"locationRequired\":\"0\"}",
+        "headers": {}
+      },
+      {
+        "status": 200,
+        "body": "{\"success\":true}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "result": {
+        "success": true,
+        "message": "Platonus confirmed attendance.",
+        "scanned_at": null,
+        "discipline": null,
+        "reason_code": null,
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/rest/mobile/qr-code/locationRequired/fixture-code",
+        "raw_path": "/rest/mobile/qr-code/locationRequired/fixture-code",
+        "query": {
+          "lang": "1"
+        },
+        "body": "",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "write_refresh",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 401,
+        "body": "{}",
+        "headers": {}
+      },
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-new\"}",
+        "headers": {}
+      },
+      {
+        "status": 200,
+        "body": "{\"success\":true}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "result": {
+        "success": true,
+        "message": "Platonus confirmed attendance.",
+        "scanned_at": null,
+        "discipline": null,
+        "reason_code": null,
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/refresh",
+        "raw_path": "/rest/api/mobile/authentication/refresh",
+        "query": {},
+        "body": {},
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "Bearer fixture-refresh",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-new",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "write_repeat401",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 401,
+        "body": "{}",
+        "headers": {}
+      },
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-new\"}",
+        "headers": {}
+      },
+      {
+        "status": 401,
+        "body": "{}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": false,
+      "error": {
+        "code": "session_expired",
+        "retryable": false,
+        "upstream_status": 401
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/refresh",
+        "raw_path": "/rest/api/mobile/authentication/refresh",
+        "query": {},
+        "body": {},
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "Bearer fixture-refresh",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-new",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "location_refresh",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":1}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 401,
+        "body": "{}",
+        "headers": {}
+      },
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-new\"}",
+        "headers": {}
+      },
+      {
+        "status": 200,
+        "body": "{\"locationRequired\":false}",
+        "headers": {}
+      },
+      {
+        "status": 200,
+        "body": "{\"success\":true}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "result": {
+        "success": true,
+        "message": "Platonus confirmed attendance.",
+        "scanned_at": null,
+        "discipline": null,
+        "reason_code": null,
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/rest/mobile/qr-code/locationRequired/fixture-code",
+        "raw_path": "/rest/mobile/qr-code/locationRequired/fixture-code",
+        "query": {
+          "lang": "1"
+        },
+        "body": "",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/refresh",
+        "raw_path": "/rest/api/mobile/authentication/refresh",
+        "query": {},
+        "body": {},
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "Bearer fixture-refresh",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/rest/mobile/qr-code/locationRequired/fixture-code",
+        "raw_path": "/rest/mobile/qr-code/locationRequired/fixture-code",
+        "query": {
+          "lang": "1"
+        },
+        "body": "",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "",
+          "token": "fixture-new",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-new",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "refresh429",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 401,
+        "body": "{}",
+        "headers": {}
+      },
+      {
+        "status": 429,
+        "body": "{}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": false,
+      "error": {
+        "code": "rate_limited",
+        "retryable": false,
+        "upstream_status": 429
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/refresh",
+        "raw_path": "/rest/api/mobile/authentication/refresh",
+        "query": {},
+        "body": {},
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "Bearer fixture-refresh",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "profile_retry",
+    "operation": "/profile",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 503,
+        "body": "{}",
+        "headers": {}
+      },
+      {
+        "status": 200,
+        "body": "{\"name\":\" Test   Student \",\"studentID\":42}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "profile": {
+        "display_name": "Test Student"
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/rest/mobile/personInfo/ru",
+        "raw_path": "/rest/mobile/personInfo/ru",
+        "query": {
+          "lang": "1"
+        },
+        "body": "",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/rest/mobile/personInfo/ru",
+        "raw_path": "/rest/mobile/personInfo/ru",
+        "query": {
+          "lang": "1"
+        },
+        "body": "",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "location_retry",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":1}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 503,
+        "body": "{}",
+        "headers": {}
+      },
+      {
+        "status": 200,
+        "body": "{\"locationRequired\":false}",
+        "headers": {}
+      },
+      {
+        "status": 200,
+        "body": "{\"success\":true}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "result": {
+        "success": true,
+        "message": "Platonus confirmed attendance.",
+        "scanned_at": null,
+        "discipline": null,
+        "reason_code": null,
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/rest/mobile/qr-code/locationRequired/fixture-code",
+        "raw_path": "/rest/mobile/qr-code/locationRequired/fixture-code",
+        "query": {
+          "lang": "1"
+        },
+        "body": "",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/rest/mobile/qr-code/locationRequired/fixture-code",
+        "raw_path": "/rest/mobile/qr-code/locationRequired/fixture-code",
+        "query": {
+          "lang": "1"
+        },
+        "body": "",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "profile_lang_1",
+    "operation": "/profile",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"name\":\" Test Student \",\"studentID\":42,\"personType\":\"student\"}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "profile": {
+        "display_name": "Test Student"
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/rest/mobile/personInfo/ru",
+        "raw_path": "/rest/mobile/personInfo/ru",
+        "query": {
+          "lang": "1"
+        },
+        "body": "",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "profile_lang_2",
+    "operation": "/profile",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 2
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"name\":\" Test Student \",\"studentID\":42,\"personType\":\"student\"}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "profile": {
+        "display_name": "Test Student"
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "2",
+          "lang": "2"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/rest/mobile/personInfo/kz",
+        "raw_path": "/rest/mobile/personInfo/kz",
+        "query": {
+          "lang": "2"
+        },
+        "body": "",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "profile_lang_3",
+    "operation": "/profile",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 3
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"name\":\" Test Student \",\"studentID\":42,\"personType\":\"student\"}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "profile": {
+        "display_name": "Test Student"
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "3",
+          "lang": "3"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/rest/mobile/personInfo/en",
+        "raw_path": "/rest/mobile/personInfo/en",
+        "query": {
+          "lang": "3"
+        },
+        "body": "",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "profile_id_1.0",
+    "operation": "/profile",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"name\":\"Student\",\"studentID\":1.0}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "profile": {
+        "display_name": "Student"
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/rest/mobile/personInfo/ru",
+        "raw_path": "/rest/mobile/personInfo/ru",
+        "query": {
+          "lang": "1"
+        },
+        "body": "",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "profile_id_1e0",
+    "operation": "/profile",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"name\":\"Student\",\"studentID\":1e0}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "profile": {
+        "display_name": "Student"
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/rest/mobile/personInfo/ru",
+        "raw_path": "/rest/mobile/personInfo/ru",
+        "query": {
+          "lang": "1"
+        },
+        "body": "",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "profile_id_true",
+    "operation": "/profile",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"name\":\"Student\",\"studentID\":true}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "profile": {
+        "display_name": "Student"
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/rest/mobile/personInfo/ru",
+        "raw_path": "/rest/mobile/personInfo/ru",
+        "query": {
+          "lang": "1"
+        },
+        "body": "",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "profile_id_-1",
+    "operation": "/profile",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"name\":\"Student\",\"studentID\":-1}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "profile": {
+        "display_name": "Student"
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/rest/mobile/personInfo/ru",
+        "raw_path": "/rest/mobile/personInfo/ru",
+        "query": {
+          "lang": "1"
+        },
+        "body": "",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "profile_id_9223372036854775808",
+    "operation": "/profile",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"name\":\"Student\",\"studentID\":9223372036854775808}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "profile": {
+        "display_name": "Student"
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "GET",
+        "path": "/rest/mobile/personInfo/ru",
+        "raw_path": "/rest/mobile/personInfo/ru",
+        "query": {
+          "lang": "1"
+        },
+        "body": "",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "date_2026-11-06 10:30:00",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"success\": true, \"scan_date\": \"2026-11-06 10:30:00\"}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "result": {
+        "success": true,
+        "message": "Platonus confirmed attendance.",
+        "scanned_at": "2026-11-06T10:30:00",
+        "discipline": null,
+        "reason_code": null,
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "date_20261106T103000,1234567",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"success\": true, \"scan_date\": \"20261106T103000,1234567\"}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "result": {
+        "success": true,
+        "message": "Platonus confirmed attendance.",
+        "scanned_at": "2026-11-06T10:30:00.123456",
+        "discipline": null,
+        "reason_code": null,
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "date_2026-W45-5T10:30",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"success\": true, \"scan_date\": \"2026-W45-5T10:30\"}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "result": {
+        "success": true,
+        "message": "Platonus confirmed attendance.",
+        "scanned_at": "2026-11-06T10:30:00",
+        "discipline": null,
+        "reason_code": null,
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "date_2026-11-06🔑10:30:00+05:30:04.5",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"success\": true, \"scan_date\": \"2026-11-06\\ud83d\\udd1110:30:00+05:30:04.5\"}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "result": {
+        "success": true,
+        "message": "Platonus confirmed attendance.",
+        "scanned_at": "2026-11-06T10:30:00+05:30:04.500000",
+        "discipline": null,
+        "reason_code": null,
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "date_2026-11-06T10:30:00+01:99",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"success\": true, \"scan_date\": \"2026-11-06T10:30:00+01:99\"}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "result": {
+        "success": true,
+        "message": "Platonus confirmed attendance.",
+        "scanned_at": "2026-11-06T10:30:00+02:39",
+        "discipline": null,
+        "reason_code": null,
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "date_2026-11-06T10:30:00+00:00:00.5",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"success\": true, \"scan_date\": \"2026-11-06T10:30:00+00:00:00.5\"}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "result": {
+        "success": true,
+        "message": "Platonus confirmed attendance.",
+        "scanned_at": "2026-11-06T10:30:00+00:00:00.500000",
+        "discipline": null,
+        "reason_code": null,
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "date_2026-11-06T10:30:00Z",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"success\": true, \"scan_date\": \"2026-11-06T10:30:00Z\"}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "result": {
+        "success": true,
+        "message": "Platonus confirmed attendance.",
+        "scanned_at": "2026-11-06T10:30:00+00:00",
+        "discipline": null,
+        "reason_code": null,
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "date_2026-11-06",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"success\": true, \"scan_date\": \"2026-11-06\"}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "result": {
+        "success": true,
+        "message": "Platonus confirmed attendance.",
+        "scanned_at": "2026-11-06T00:00:00",
+        "discipline": null,
+        "reason_code": null,
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "gzip",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}"
+      },
+      {
+        "status": 200,
+        "body": "{\"success\":true}",
+        "headers": {
+          "Content-Encoding": "gzip"
+        }
+      }
+    ],
+    "expected": {
+      "ok": false,
+      "error": {
+        "code": "submission_unknown",
+        "retryable": false,
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "cookie",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\":\"fixture-session\",\"refresh_token\":\"fixture-refresh\"}",
+        "headers": {
+          "Set-Cookie": "session=private; Path=/"
+        }
+      },
+      {
+        "status": 200,
+        "body": "{\"success\":true}",
+        "headers": {}
+      }
+    ],
+    "expected": {
+      "ok": true,
+      "result": {
+        "success": true,
+        "message": "Platonus confirmed attendance.",
+        "scanned_at": null,
+        "discipline": null,
+        "reason_code": null,
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      },
+      {
+        "method": "POST",
+        "path": "/rest/mobile/qr-code/journalAttendance",
+        "raw_path": "/rest/mobile/qr-code/journalAttendance",
+        "query": {
+          "lang": "1"
+        },
+        "body": "fixture-code",
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "text/plain",
+          "token": "fixture-session",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "token_null",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\": \"null\"}"
+      }
+    ],
+    "expected": {
+      "ok": false,
+      "error": {
+        "code": "api_changed",
+        "retryable": false,
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "token_undefined",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\": \"undefined\"}"
+      }
+    ],
+    "expected": {
+      "ok": false,
+      "error": {
+        "code": "api_changed",
+        "retryable": false,
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "token_has space",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\": \"has space\"}"
+      }
+    ],
+    "expected": {
+      "ok": false,
+      "error": {
+        "code": "api_changed",
+        "retryable": false,
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "token_қазақ",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\": \"\\u049b\\u0430\\u0437\\u0430\\u049b\"}"
+      }
+    ],
+    "expected": {
+      "ok": false,
+      "error": {
+        "code": "api_changed",
+        "retryable": false,
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "token_",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\": \"\"}"
+      }
+    ],
+    "expected": {
+      "ok": false,
+      "error": {
+        "code": "api_changed",
+        "retryable": false,
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  },
+  {
+    "name": "token_session\nline",
+    "operation": "/submit",
+    "config": {
+      "origin": "https://university.test",
+      "miniapp_origin": "https://miniapp.test",
+      "language": 1
+    },
+    "body": {
+      "username": "fixture-user",
+      "password": "fixture-pass",
+      "qr": "{\"a\":\"j\",\"c\":\"fixture-code\",\"l\":0}"
+    },
+    "replies": [
+      {
+        "status": 200,
+        "body": "{\"auth_token\": \"session\\nline\"}"
+      }
+    ],
+    "expected": {
+      "ok": false,
+      "error": {
+        "code": "api_changed",
+        "retryable": false,
+        "upstream_status": 200
+      }
+    },
+    "requests": [
+      {
+        "method": "POST",
+        "path": "/rest/api/mobile/authentication/login",
+        "raw_path": "/rest/api/mobile/authentication/login",
+        "query": {
+          "language": "1",
+          "lang": "1"
+        },
+        "body": {
+          "login": "fixture-user",
+          "iin": "",
+          "icNumber": "fixture-user",
+          "password": "fixture-pass"
+        },
+        "headers": {
+          "accept": "application/json, text/plain, */*",
+          "accept-encoding": "identity",
+          "origin": "https://miniapp.test",
+          "referer": "https://miniapp.test/",
+          "user-agent": "python-httpx/0.28.1",
+          "content-type": "application/json",
+          "token": "",
+          "authorization": "",
+          "cookie": ""
+        }
+      }
+    ]
+  }
+]
